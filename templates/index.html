@@ -1,0 +1,202 @@
+{% extends "base.html" %}
+
+{% block title %}SummitX{% endblock %}
+
+{% block content %}
+
+<section class="hero glass p-5 rounded-5 mb-5">
+
+   <div class="row align-items-center g-5">
+
+        <div class="col-lg-6 d-flex flex-column justify-content-center">
+
+            <span class="badge bg-info mb-3">
+                India's Premium Trekking Platform
+            </span>
+
+            <h1 class="display-3 fw-bold mb-3">
+
+                Discover.<br>
+                Book.<br>
+
+                <span style="color:#06B6D4;">
+                    Conquer.
+                </span>
+
+            </h1>
+
+            <p class="lead text-secondary">
+
+                Experience breathtaking treks, discover hidden trails,
+                and create unforgettable adventures with SummitX.
+
+            </p>
+
+            <div class="mt-4">
+
+                <a href="/treks" class="btn btn-gradient btn-lg">
+
+                    Explore Treks
+
+                </a>
+
+                <a href="/register" class="btn btn-outline-light btn-lg ms-2">
+
+                    Join Now
+
+                </a>
+
+            </div>
+
+        </div>
+
+       <div class="col-lg-6 d-flex justify-content-center align-items-center">
+  <img
+src="{{ url_for('static', filename='images/hero.jpg') }}"
+class="img-fluid rounded-5 shadow-lg hero-image"
+alt="SummitX Hero">
+        </div>
+
+    </div>
+
+</section>
+
+<br><br>
+
+<section>
+
+<div class="row g-4">
+
+<div class="col-md-4">
+
+<div class="glass card-hover p-4 text-center">
+
+<h1>🏔</h1>
+
+<h3>100+</h3>
+
+<p>Treks</p>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="glass card-hover p-4 text-center">
+
+<h1>👥</h1>
+
+<h3>500+</h3>
+
+<p>Trekkers</p>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="glass card-hover p-4 text-center">
+
+<h1>⭐</h1>
+
+<h3>4.9</h3>
+
+<p>Average Rating</p>
+
+</div>
+
+</div>
+<section class="mt-5">
+
+<h2 class="fw-bold mb-4 text-center">
+Popular Treks
+</h2>
+
+<div class="row g-4">
+
+<div class="col-lg-4">
+
+<div class="glass card-hover">
+
+<img src="{{ url_for('static', filename='images/treks/Adi-Kailash-Trek.webp') }}"
+class="card-img-top trek-img">
+
+<div class="p-4">
+
+<h4>Kedarkantha</h4>
+
+<p class="text-secondary">
+Uttarakhand • 5 Days
+</p>
+
+<a href="/treks" class="btn btn-gradient w-100">
+Explore
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-4">
+
+<div class="glass card-hover">
+
+<img src="{{ url_for('static', filename='images/treks/Hampta-Valley-Snow-Trek-1.webp') }}"
+class="card-img-top trek-img">
+
+<div class="p-4">
+
+<h4>Hampta Pass</h4>
+
+<p class="text-secondary">
+Himachal Pradesh • 5 Days
+</p>
+
+<a href="/treks" class="btn btn-gradient w-100">
+Explore
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-4">
+
+<div class="glass card-hover">
+
+<img src="{{ url_for('static', filename='images/treks/valley-of-flowers-trek-6.webp') }}"
+class="card-img-top trek-img">
+
+<div class="p-4">
+
+<h4>Valley of Flowers</h4>
+
+<p class="text-secondary">
+Uttarakhand • 6 Days
+</p>
+
+<a href="/treks" class="btn btn-gradient w-100">
+Explore
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+</div>
+</section>
+
+{% endblock %}

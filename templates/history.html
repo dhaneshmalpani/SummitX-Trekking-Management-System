@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<head>
+
+<title>History</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="container mt-5">
+
+<h2>Completed Treks</h2>
+
+<table class="table table-bordered">
+
+<tr>
+
+<th>ID</th>
+<th>Name</th>
+<th>Status</th>
+
+</tr>
+
+{% for trek in treks %}
+
+<tr>
+
+<td>{{ trek.id }}</td>
+<td>{{ trek.name }}</td>
+<td>{{ trek.status }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+<hr>
+
+<h2>Booking History</h2>
+
+<table class="table table-bordered">
+
+<tr>
+
+<th>Booking ID</th>
+<th>User</th>
+<th>Trek</th>
+<th>Status</th>
+
+</tr>
+
+{% for booking in bookings %}
+
+<tr>
+
+<td>{{ booking.id }}</td>
+<td>{{ booking.user_id }}</td>
+<td>{{ booking.trek_id }}</td>
+<td>{{ booking.status }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+
+{% endblock %}

@@ -1,0 +1,218 @@
+{% extends "base.html" %}
+
+{% block title %}Explore Treks{% endblock %}
+
+{% block content %}
+
+<div class="text-center mb-5">
+
+    <h1 class="section-title">
+        Explore Treks
+    </h1>
+
+    <p class="subtitle">
+
+        Find your next adventure.
+
+    </p>
+
+</div>
+
+<form method="GET" action="/treks" class="glass p-4 mb-5">
+
+<div class="row g-3">
+
+<div class="col-md-4">
+
+<input
+type="text"
+name="search"
+class="form-control"
+placeholder="Search Trek">
+
+</div>
+
+<div class="col-md-3">
+
+<select
+class="form-select"
+name="difficulty">
+
+<option value="">Difficulty</option>
+
+<option>Easy</option>
+<option>Moderate</option>
+<option>Hard</option>
+
+</select>
+
+</div>
+
+<div class="col-md-3">
+
+<input
+type="text"
+name="location"
+class="form-control"
+placeholder="Location">
+
+</div>
+
+<div class="col-md-2">
+
+<button
+class="btn btn-gradient w-100">
+
+Search
+
+</button>
+
+</div>
+
+</div>
+
+</form>
+
+<div class="row">
+
+{% if treks %}
+
+{% for trek in treks %}
+
+<div class="col-lg-4 mb-4">
+
+<div class="glass card-hover h-100">
+
+{% if session['role'] == 'admin' %}
+
+<a href="/edit_trek/{{ trek.id }}">
+
+{% else %}
+
+<a href="/book_trek/{{ trek.id }}">
+
+{% endif %}
+
+<img
+src="{{ url_for('static', filename=trek.image_url if trek.image_url else 'images/default_trek.jpg') }}"
+class="card-img-top trek-img">
+
+</a>
+
+
+<div class="card-body p-4">
+
+<h3 class="fw-bold mb-2">
+
+{{ trek.name }}
+
+</h3>
+<p class="text-secondary">
+
+📍 {{ trek.location }}
+
+</p>
+
+<span class="badge bg-success me-2">
+
+{{ trek.difficulty }}
+
+</span>
+
+<span class="badge bg-primary">
+
+{{ trek.duration }} Days
+
+</span>
+
+<br><br>
+
+<div class="d-flex justify-content-between align-items-center mt-3">
+
+<span class="text-secondary">
+👥 {{ trek.available_slots }} Slots Left
+</span>
+
+<span class="badge bg-success">
+
+Open
+
+</span>
+
+</div>
+<p>
+
+Status
+
+<span class="badge bg-warning text-dark">
+
+{{ trek.status }}
+
+</span>
+
+</p>
+<div class="d-grid gap-2 mt-4">
+
+
+{% if session['role'] == 'admin' %}
+
+<a href="/edit_trek/{{ trek.id }}"
+class="btn btn-warning btn-lg">
+
+Edit Trek
+
+</a>
+
+<a href="/assign_staff/{{ trek.id }}"
+class="btn btn-info btn-lg mt-2">
+
+Assign Staff
+
+</a>
+
+<a href="/delete_trek/{{ trek.id }}"
+class="btn btn-danger btn-lg mt-2">
+
+Delete Trek
+
+</a>
+
+{% else %}
+
+<a href="/book_trek/{{ trek.id }}"
+class="btn btn-gradient btn-lg">
+
+Book Trek
+
+</a>
+
+{% endif %}
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+{%else%}
+
+
+<div class="col-12">
+
+<h3 class="text-center text-secondary">
+
+No treks found.
+
+</h3>
+
+</div>
+
+{% endif %}
+
+</div>
+
+{% endblock %}

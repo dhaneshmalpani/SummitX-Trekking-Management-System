@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="mb-5">
+
+    <h1 class="section-title">
+        Admin Dashboard
+    </h1>
+
+    <p class="subtitle">
+        Welcome back, Admin.
+    </p>
+
+</div>
+
+<div class="row g-4 mb-5">
+
+<div class="col-md-3">
+<div class="glass card-hover text-center p-4">
+<i class="fa-solid fa-mountain fa-2x text-info mb-3"></i>
+<h2>{{ total_treks }}</h2>
+<p class="text-secondary">Total Treks</p>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="glass card-hover text-center p-4">
+<i class="fa-solid fa-users fa-2x text-success mb-3"></i>
+<h2>{{ total_users }}</h2>
+<p class="text-secondary">Users</p>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="glass card-hover text-center p-4">
+<i class="fa-solid fa-user-tie fa-2x text-warning mb-3"></i>
+<h2>{{ total_staff }}</h2>
+<p class="text-secondary">Staff</p>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="glass card-hover text-center p-4">
+<i class="fa-solid fa-book fa-2x text-danger mb-3"></i>
+<h2>{{ total_bookings }}</h2>
+<p class="text-secondary">Bookings</p>
+</div>
+</div>
+
+</div>
+<div class="row g-4">
+
+<div class="col-md-4">
+
+<a href="/add_trek" class="text-decoration-none">
+
+<div class="glass card-hover p-4 text-center">
+
+<i class="fa-solid fa-plus fa-2x text-info mb-3"></i>
+
+<h4>Add Trek</h4>
+
+</div>
+
+</a>
+
+</div>
+
+<div class="col-md-4">
+
+<a href="/treks" class="text-decoration-none">
+
+<div class="glass card-hover p-4 text-center">
+
+<i class="fa-solid fa-route fa-2x text-success mb-3"></i>
+
+<h4>Manage Treks</h4>
+
+</div>
+
+</a>
+
+</div>
+
+<div class="col-md-4">
+
+<a href="/approve_staff" class="text-decoration-none">
+
+<div class="glass card-hover p-4 text-center">
+
+<i class="fa-solid fa-user-check fa-2x text-warning mb-3"></i>
+
+<h4>Approve Staff</h4>
+
+</div>
+
+</a>
+
+</div>
+
+<div class="col-md-4">
+
+<a href="/users" class="text-decoration-none">
+
+<div class="glass card-hover p-4 text-center">
+
+<i class="fa-solid fa-users fa-2x text-primary mb-3"></i>
+
+<h4>Users</h4>
+
+</div>
+
+</a>
+
+</div>
+
+<div class="col-md-4">
+
+<a href="/all_bookings" class="text-decoration-none">
+
+<div class="glass card-hover p-4 text-center">
+
+<i class="fa-solid fa-book-open fa-2x text-danger mb-3"></i>
+
+<h4>Bookings</h4>
+
+</div>
+
+</a>
+
+</div>
+
+<div class="col-md-4">
+
+<a href="/history" class="text-decoration-none">
+
+<div class="glass card-hover p-4 text-center">
+
+<i class="fa-solid fa-clock-rotate-left fa-2x text-info mb-3"></i>
+
+<h4>History</h4>
+
+</div>
+
+</a>
+
+</div>
+
+</div>
+
+{% endblock %}

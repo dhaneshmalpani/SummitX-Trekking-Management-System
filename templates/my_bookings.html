@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+
+{% block title %}My Bookings{% endblock %}
+
+{% block content %}
+
+<h1 class="section-title">My Bookings</h1>
+<p class="subtitle">Track all your trekking adventures.</p>
+
+{% if bookings %}
+
+<div class="row g-4">
+
+{% for booking in bookings %}
+
+
+<div class="col-lg-4">
+<div class="glass card-hover h-100 p-4">
+<img
+src="{{ url_for('static', filename=booking.trek.image_url if booking.trek.image_url else 'images/default_trek.jpg') }}"
+class="card-img-top trek-img">
+
+
+
+<h3>{{ booking.trek.name }}</h3>
+
+<p class="text-secondary">
+
+
+📍 {{ booking.trek.location }}
+</p>
+
+<p>
+{{ booking.trek.difficulty }} • {{ booking.trek.duration }} Days
+</p>
+
+<p>
+
+
+Status
+
+{% if booking.status=="Booked" %}
+
+<span class="badge bg-success">
+{{ booking.status }}
+</span>
+
+{% elif booking.status=="Cancelled" %}
+
+<span class="badge bg-danger">
+{{ booking.status }}
+</span>
+
+{% else %}
+
+<span class="badge bg-warning text-dark">
+{{ booking.status }}
+</span>
+
+{% endif %}
+
+</p>
+
+<a href="/treks" class="btn btn-gradient mt-3 w-100">
+
+Book Another Trek
+
+</a>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+{% else %}
+
+<div class="glass text-center p-5">
+
+<i class="fa-solid fa-ticket fa-4x text-info mb-3"></i>
+
+<h3>No Bookings Yet</h3>
+
+<p class="text-secondary">
+
+Your booked treks will appear here.
+
+</p>
+
+<a href="/treks" class="btn btn-gradient">
+
+Explore Treks
+
+</a>
+
+</div>
+
+{% endif %}
+
+{% endblock %}

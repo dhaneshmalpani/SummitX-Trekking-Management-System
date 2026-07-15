@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+
+{% block title %}Add Trek{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+
+<div class="col-lg-8">
+
+<div class="glass p-5">
+
+<h2 class="mb-4">
+
+Add New Trek
+
+</h2>
+
+<form method="POST">
+
+<div class="row">
+
+<div class="col-md-6 mb-3">
+
+<label>Name</label>
+
+<input
+class="form-control"
+name="name"
+required>
+
+</div>
+<div class="col-md-6 mb-3">
+
+<label>Trek Image</label>
+
+<select class="form-select" name="image_url">
+
+<option value="images/treks/Adi-kailash-Trek.webp">Kedarkantha</option>
+
+<option value="images/treks/Thamsar-Pass-Distance.webp">Triund</option>
+
+<option value="images/treks/Hampta-Valley-Snow-Trek-1.webp">Hampta Pass</option>
+
+<option value="images/treks/valley-of-flowers-trek-1.webp">Valley of Flowers</option>
+
+</select>
+
+</div>
+<div class="col-md-6 mb-3">
+
+<label>Location</label>
+
+<input
+class="form-control"
+name="location"
+required>
+
+</div>
+
+<div class="col-md-6 mb-3">
+
+<label>Difficulty</label>
+
+<select
+class="form-select"
+name="difficulty">
+
+<option>Easy</option>
+
+<option>Moderate</option>
+
+<option>Hard</option>
+
+</select>
+
+</div>
+
+<div class="col-md-6 mb-3">
+
+<label>Duration</label>
+
+<input
+type="number"
+class="form-control"
+name="duration">
+
+</div>
+
+<div class="col-md-6 mb-3">
+
+<label>Available Slots</label>
+
+<input
+type="number"
+class="form-control"
+name="available_slots">
+
+</div>
+
+<div class="col-md-6 mb-3">
+
+<label>Start Date</label>
+
+<input
+type="date"
+class="form-control"
+name="start_date">
+
+</div>
+
+<div class="col-md-6 mb-3">
+
+<label>End Date</label>
+
+<input
+type="date"
+class="form-control"
+name="end_date">
+
+</div>
+
+<div class="col-12 mb-4">
+
+<label>Description</label>
+
+<textarea
+class="form-control"
+rows="4"
+name="description"></textarea>
+
+</div>
+
+<div class="d-grid">
+
+<button
+class="btn btn-gradient btn-lg">
+
+Create Trek
+
+</button>
+
+</div>
+
+</form>
+
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

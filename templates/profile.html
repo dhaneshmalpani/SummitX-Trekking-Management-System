@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block title %}Profile{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+
+<div class="col-lg-7">
+
+<div class="glass p-5">
+
+<div class="text-center mb-5">
+
+<i class="fa-solid fa-user-circle fa-5x text-info mb-3"></i>
+
+<h2>My Profile</h2>
+
+</div>
+
+<form method="POST">
+
+<div class="mb-3">
+
+<label>Username</label>
+
+<input
+class="form-control"
+name="username"
+value="{{ user.username }}">
+
+</div>
+
+<div class="mb-3">
+
+<label>Email</label>
+
+<input
+class="form-control"
+name="email"
+value="{{ user.email }}">
+
+</div>
+
+<div class="mb-4">
+
+<label>Phone Number</label>
+
+<input
+class="form-control"
+name="phone_number"
+value="{{ user.phone_number }}">
+
+</div>
+
+<button
+class="btn btn-gradient w-100">
+
+Save Changes
+
+</button>
+
+</form>
+   
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

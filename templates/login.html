@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+
+{% block title %}Login{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center align-items-center" style="min-height:80vh;">
+
+<div class="col-lg-5">
+
+<div class="glass p-5">
+
+<div class="text-center mb-4">
+
+<i class="fa-solid fa-mountain-sun fa-4x text-info mb-3"></i>
+
+<h2 class="fw-bold">
+
+Welcome Back
+
+</h2>
+
+<p class="text-secondary">
+
+Login to continue your adventure.
+
+</p>
+
+</div>
+
+<form method="POST">
+
+<div class="mb-3">
+
+<label class="form-label">
+
+Username
+
+</label>
+
+<input
+type="text"
+name="username"
+class="form-control"
+required>
+
+</div>
+
+<div class="mb-4">
+
+<label class="form-label">
+
+Password
+
+</label>
+
+<input
+type="password"
+name="password"
+class="form-control"
+required>
+
+</div>
+
+<div class="d-grid">
+
+<button
+class="btn btn-gradient btn-lg">
+
+Login
+
+</button>
+
+</div>
+
+<div class="text-center mt-4">
+
+<p>
+
+Don't have an account?
+
+<a href="/register"
+class="text-info">
+
+Register
+
+</a>
+
+</p>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

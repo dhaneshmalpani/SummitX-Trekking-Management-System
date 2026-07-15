@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block title %}Book Trek{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+<div class="row justify-content-center">
+
+<div class="col-lg-8">
+
+<div class="glass overflow-hidden">
+
+<img
+src="{{ url_for('static', filename=trek.image_url if trek.image_url else 'images/default_trek.jpg') }}"
+class="trek-img w-100">
+
+<div class="p-5">
+
+<h2 class="fw-bold mb-3">
+{{ trek.name }}
+</h2>
+
+<p class="text-secondary">
+📍 {{ trek.location }}
+</p>
+
+<div class="mb-3">
+
+<span class="badge bg-success me-2">
+{{ trek.difficulty }}
+</span>
+
+<span class="badge bg-primary">
+{{ trek.duration }} Days
+</span>
+
+</div>
+
+<p>
+👥 <strong>{{ trek.available_slots }}</strong> Slots Left
+</p>
+
+<p>
+{{ trek.description }}
+</p>
+
+<form method="POST"
+action="{{ url_for('confirm_booking', trek_id=trek.id) }}">
+
+<button
+type="submit"
+class="btn btn-gradient btn-lg w-100">
+
+Confirm Booking
+
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

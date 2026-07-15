@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+
+{% block title %}Staff Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="mb-5">
+
+    <h1 class="section-title">
+        Welcome, {{ staff.username }} 👋
+    </h1>
+
+    <p class="subtitle">
+        Manage your assigned trekking expeditions.
+    </p>
+
+</div>
+
+{% if treks %}
+
+<div class="row g-4">
+
+{% for trek in treks %}
+
+<div class="col-lg-4">
+
+<div class="glass card-hover h-100">
+
+<div class="p-4">
+
+<h3>{{ trek.name }}</h3>
+
+<p class="text-secondary">
+📍 {{ trek.location }}
+</p>
+
+<div class="mb-3">
+
+<span class="badge bg-success">
+
+{{ trek.difficulty }}
+
+</span>
+
+<span class="badge bg-info">
+
+{{ trek.duration }} Days
+
+</span>
+
+</div>
+
+<p>
+
+👥 <strong>{{ trek.available_slots }}</strong> Slots Left
+
+</p>
+
+<p>
+
+Status
+
+{% if trek.status=="Open" %}
+
+<span class="badge bg-success">
+{{ trek.status }}
+</span>
+
+{% elif trek.status=="Closed" %}
+
+<span class="badge bg-danger">
+{{ trek.status }}
+</span>
+
+{% else %}
+
+<span class="badge bg-warning text-dark">
+{{ trek.status }}
+</span>
+
+{% endif %}
+
+</p>
+
+<div class="d-grid mt-4">
+
+<a
+href="/update_trek/{{ trek.id }}"
+class="btn btn-gradient">
+
+Update Trek
+
+</a>
+<div class="d-grid mt-2">
+    <a href="/participants/{{ trek.id }}"
+       class="btn btn-outline-light">
+        View Participants
+    </a>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+{% else %}
+
+<div class="glass p-5 text-center">
+
+<i class="fa-solid fa-mountain fa-4x text-info mb-4"></i>
+
+<h3>
+
+No Treks Assigned
+
+</h3>
+
+<p class="text-secondary">
+
+Admin hasn't assigned any trek yet.
+
+</p>
+
+</div>
+
+{% endif %}
+
+{% endblock %}

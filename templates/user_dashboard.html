@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+
+{% block title %}User Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="mb-5">
+
+    <h1 class="section-title">
+        Welcome, {{ username }} 👋
+    </h1>
+
+    <p class="subtitle">
+        Ready for your next adventure?
+    </p>
+
+</div>
+
+<div class="row g-4">
+
+    <div class="col-md-4">
+
+        <a href="/treks" class="text-decoration-none">
+
+            <div class="glass card-hover text-center p-5">
+
+                <i class="fa-solid fa-mountain fa-3x text-info mb-3"></i>
+
+                <h4>Explore Treks</h4>
+
+                <p class="text-secondary">
+                    Browse available trekking adventures.
+                </p>
+
+            </div>
+
+        </a>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <a href="{{ url_for('mybookings', user_id=session['user_id']) }}"
+             class="text-decoration-none">
+
+            <div class="glass card-hover text-center p-5">
+
+                <i class="fa-solid fa-ticket fa-3x text-success mb-3"></i>
+
+                <h4>My Bookings</h4>
+
+                <p class="text-secondary">
+                    View your booked treks.
+                </p>
+
+            </div>
+
+        </a>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <a href="/profile" class="text-decoration-none">
+
+            <div class="glass card-hover text-center p-5">
+
+                <i class="fa-solid fa-user fa-3x text-warning mb-3"></i>
+
+                <h4>My Profile</h4>
+
+                <p class="text-secondary">
+                    Update your profile information.
+                </p>
+
+            </div>
+
+        </a>
+
+    </div>
+
+</div>
+
+<br><br>
+
+<div class="glass p-5">
+
+    <h3 class="mb-4">
+        🌟 Adventure Quote
+    </h3>
+
+    <blockquote class="fs-5">
+
+        "The mountains are calling and I must go."
+
+    </blockquote>
+
+    <p class="text-secondary">
+
+        — John Muir
+
+    </p>
+
+</div>
+
+{% endblock %}
